@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Exchange Terminal — Tomorrow's World Order</title>
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --panel: #141e2b;
+      --accent: #00ff7f;
+      --danger: #ff3b3b;
+      --text: #e0f7fa;
+      --button: #006c35;
+    }
+    body {
+      font-family: 'Courier New', monospace;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .terminal {
+      max-width: 950px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 255, 127, 0.3);
+    }
+    h1, h2 {
+      color: var(--accent);
+      text-align: center;
+      margin-top: 0;
+    }
+    .section {
+      margin: 25px 0;
+      padding: 15px;
+      border: 1px dashed #444;
+      border-radius: 8px;
+    }
+    .filing-cabinet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .file-drawer {
+      background: #1e2d3d;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .file-drawer:hover {
+      background: var(--button);
+    }
+    .file-drawer.active {
+      background: var(--accent);
+      color: #000;
+    }
+    button {
+      background: var(--button);
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #message, #eyesMsg, #spinResult {
+      min-height: 60px;
+      margin: 15px 0;
+      padding: 10px;
+      background: rgba(0, 30, 30, 0.6);
+      border-left: 3px solid var(--accent);
+      white-space: pre-wrap;
+    }
+    .card-image {
+      width: 180px;
+      height: 110px;
+      background: linear-gradient(135deg, #2c3e50, #34495e);
+      margin: 10px auto;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+    }
+    .chip { width: 35px; height: 25px; background: #ccc; position: absolute; top: 10px; left: 12px; border-radius: 3px; }
+    .wheel-container { text-align: center; margin: 20px 0; }
+    #wheel {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 8px solid #333;
+      position: relative;
+      overflow: hidden;
+    }
+    .agreement {
+      font-size: 0.9em;
+      line-height: 1.5;
+      padding: 10px;
+      background: rgba(0, 20, 20, 0.4);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="terminal">
+  <h1>⚖️ BODY EXCHANGE TERMINAL</h1>
+  <p style="text-align:center; color:#888;">Preserve. Exchange. Live Forever.</p>
+
+  <!-- STEP 1: FILING CABINET -->
+  <div class="section">
+    <h2>📁 FILING CABINET — Register Your Body</h2>
+    <div class="agreement">
+      I agree to sell my biological vessel upon my Day of Death. In exchange, I authorize Tomorrow’s World Order to preserve it for a qualified returnee. My loved ones will receive $100 + $1000 + 8000AGT.
+    </div>
+    <div class="filing-cabinet">
+      <button class="file-drawer" onclick="agree('basic')">📄 Basic Agreement</button>
+      <button class="file-drawer" onclick="agree('premium')">💎 Premium Rejuvenation ($1M Buyback)</button>
+      <button class="file-drawer" onclick="calculateDeathDay()">📅 Day-of-Death Calculator</button>
+    </div>
+    <div id="message">Awaiting your choice...</div>
+  </div>
+
+  <!-- STEP 2: EYES PAYMENT -->
+  <div class="section" id="eyesSection" style="display:none;">
+    <h2>👁️ EYES PAYMENT SYSTEM</h2>
+    <div class="card-image">
+      <div class="chip">CHIP</div>
+    </div>
+    <p>Look at your card chip → Look here → Select tier.</p>
+    <button onclick="payTier(100, 'General Public')">✅ Pay $100</button>
+    <button onclick="payTier(100000, 'Millionaire')">💎 Pay $100,000</button>
+    <button onclick="payTier(1000000, 'Billionaire')">🌌 Pay $1,000,000</button>
+    <div id="eyesMsg">Payment pending...</div>
+  </div>
+
+  <!-- STEP 3: SPIN TO WIN (MONTHLY AGT) -->
+  <div class="section" id="spinSection" style="display:none;">
+    <h2>🎡 SPIN TO WIN — Monthly AGT Reward</h2>
+    <p>Only available to Body Agreement holders.</p>
+    <div class="wheel-container">
+      <div id="wheel"></div>
+      <button id="spinBtn" onclick="spinWheel()" disabled>SPIN FOR 36 YEARS</button>
+    </div>
+    <div id="spinResult">Spin unlocked after payment.</div>
+  </div>
+
+  <!-- STEP 4: QC WALLET INTEGRATION -->
+  <div class="section">
+    <h2>🎟️ YOUR 8000AGT IMMORTALITY TICKET</h2>
+    <iframe src="https://j6agtwallet.vercel.app/" style="width:100%; height:300px; border:1px solid #444; border-radius:8px;"></iframe>
+    <p style="text-align:center; margin-top:10px;">
+      <a href="https://github.com/davidgomadza/AGT8000-wallet-QC" target="_blank" style="color:var(--accent);">View QC Code / Wallet System</a>
+    </p>
+  </div>
+
+  <!-- CONTACT -->
+  <div style="text-align:center; margin-top:20px; color:#777; font-size:0.9em;">
+    Contact: liveforever@buythecurefordeath.world | davidgomadza@hotmail.com<br>
+    © 2025 Tomorrow's World Order — A David Gomadza Company
+  </div>
+</div>
+
+<script>
+  let agreed = false;
+  let paid = false;
+
+  function agree(type) {
+    agreed = true;
+    document.getElementById('message').innerHTML = `✅ Agreement recorded: ${type}.\n\nWe PAY CASH FOR YOUR BODY.\nLoved ones receive 8000AGT + $1100.\n\nProceed to payment.`;
+    document.getElementById('eyesSection').style.display = 'block';
+  }
+
+  function calculateDeathDay() {
+    const audio = new Audio('https://example.com/specific()digitaldayofdeathcalculator.start.mp3'); // Placeholder
+    document.getElementById('message').innerHTML = `🔊 Playing: "What is my day of death?"\n\n[Audio simulation: Your Death Day is within 8 years.]\n\nEligible for Body Exchange Program.`;
+    // In real system, this would trigger actual MP3 or voice query
+  }
+
+  function payTier(amount, tier) {
+    document.getElementById('eyesMsg').innerHTML = '👁️ Scanning eyes...\nAuthenticating chip...';
+    setTimeout(() => {
+      paid = true;
+      document.getElementById('eyesMsg').innerHTML = `✅ PAYMENT CONFIRMED\nAmount: $${amount.toLocaleString()}\nTier: ${tier}\nRecipient: David Gomadza\n\nAll 105 adjustments + 128 utilities active.\nSpin-to-Win now available.`;
+      document.getElementById('spinSection').style.display = 'block';
+      document.getElementById('spinBtn').disabled = false;
+      // Auto-open QC wallet? Could inject here
+    }, 2000);
+  }
+
+  // WHEEL SETUP
+  const sectors = ['Lose', '36 Years', 'Lose', 'Lose', 'Lose', '36 Years', 'Lose', 'Lose'];
+  function createWheel() {
+    const wheel = document.getElementById('wheel');
+    wheel.innerHTML = '';
+    const parts = sectors.length;
+    sectors.forEach((label, i) => {
+      const sector = document.createElement('div');
+      sector.style.cssText = `
+        position:absolute; width:50%; height:100%; top:0; left:50%;
+        transform-origin:0% 50%; transform:rotate(${i * 45}deg) skewY(-45deg);
+        background:${label === '36 Years' ? '#4CAF50' : '#188ade'};
+        border:1px solid white;
+      `;
+      sector.innerHTML = `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(22.5deg); color:white; font-weight:bold; font-size:10px;">${label}</div>`;
+      wheel.appendChild(sector);
+    });
+  }
+  createWheel();
+
+  function spinWheel() {
+    if (!paid) return;
+    const spinBtn = document.getElementById('spinBtn');
+    spinBtn.disabled = true;
+    document.getElementById('spinResult').textContent = 'Spinning...';
+
+    const rotations = 5;
+    const randomIndex = Math.floor(Math.random() * sectors.length);
+    const sectorDeg = 360 / sectors.length;
+    const target = 360 * rotations + (sectors.length - randomIndex) * sectorDeg - sectorDeg/2;
+
+    let start = Date.now();
+    const duration = 4000;
+    const animate = () => {
+      const elapsed = Date.now() - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const angle = ease * target;
+      document.getElementById('wheel').style.transform = `rotate(${angle}deg)`;
+      if (progress < 1) requestAnimationFrame(animate);
+      else {
+        const win = sectors[randomIndex] === '36 Years';
+        document.getElementById('spinResult').innerHTML = win ?
+          '🎉 CONGRATULATIONS!\nYou won 36 YEARS added to your lifespan!\n8000AGT monthly reward issued.' :
+          '❌ No win this time. Try again next month.';
+        // In real system: issue AGT via wallet API
+        spinBtn.disabled = false;
+      }
+    };
+    requestAnimationFrame(animate);
+  }
+</script>
+
+</body>
+</html>
+
